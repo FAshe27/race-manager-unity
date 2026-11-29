@@ -3876,3 +3876,27 @@ From Franklin's Pit Board answers q51 (keep remembering; let me set the field's 
 - Wall breaches 0 everywhere. M2RosterTest passes.
 
 **Not yet seen on screen:** the Field screen and gearing row.
+
+---
+
+## REPORT — 11-29 overnight: menu checked on screen, restart gaps (m2-measured 3eae116, local)
+
+**Menu, seen on screen for the first time** (a player build photographs its own screens: `-okt-menushots <dir>`, Editor/MenuShotBuild).
+- Fits at 1920x1080 and 1280x720; 22 drivers scroll.
+- Fixed: the previous screen ghosted through (no camera clears behind the menu), so it now paints the screen first. Picked buttons were hard to tell from the rest; now they show orange and pressed (Auto/Fast/Mid/New, As listed / By qualifying, field size, start).
+- Player builds still lack shaders for the race scene (Shader.Find); editor play is unaffected.
+
+**Restart gaps** (Franklin 11-28 playtest: gaps open in the single-file line before the restart).
+- New soak option `-okt-handcaution <sec>`: the tower throws a caution that long after every green, giving ~25 restarts per 6 races.
+- Cause: every kart catching up ran the same "pace + 5 mph" as the kart ahead (also catching up), so the back half of a 20-kart line never closed. 58% of bumper gaps were over 6 ft at the green, 8–13 ft through turns 3–4.
+- Fix: one to go, from the push-up point to the go line, the leader paces at 12 mph (`restartLeaderMph`, [TEST VALUE], Pit Board q53). Gaps over 6 ft: 7–8%. Incidents unchanged (4.2/race over 3 seeds under constant cautions, same as before).
+- Tried and dropped: pacing off the leader's speed, and catch-up over the kart ahead's speed (waves grew, incidents up).
+- Normal races unchanged: 20-kart staging 0.8 / 0.3 / 0.0 incidents per race, Atoka 12 karts 0 incidents at 11.24 s. 0 wall breaches in every run.
+
+**Side by side (looked at, nothing shipped).**
+- Mid-corner pairs average 65–73 in centre to centre. About 25% of pair time is at 42–48 in (rubbing, Franklin's picture); 36% is over 72 in.
+- The outside kart AIMS ~43 in off the inside kart but rides 22–28 in above its aim: it washes up, it doesn't choose the lane.
+- Outside kart judging the loose dirt fully: 3 in tighter, but restart incidents 5.0 vs 4.2/race. Dropped. Sooner come-down lift: +0.4 s/lap. Dropped.
+- Next step: split real pairs from karts merely overlapping on different lines before tuning.
+
+Pictures: C:\Users\frank\OKT Racing\Night 11-29 (restart before/after, menu screens).
