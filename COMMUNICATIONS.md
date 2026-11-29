@@ -3852,3 +3852,27 @@ Franklin, away for a few hours: "full control ... brainstorm QoL features", plus
 **Not yet seen on screen:** the menu's layout (the soaks run headless and skip it).
 
 **Pit Board:** q51 (what the menu should offer), q52 (gearing a new track).
+
+---
+
+## REPORT — 11-28 (later): field editor + per-track gearing (m2-measured e1434b1, local)
+
+From Franklin's Pit Board answers q51 (keep remembering; let me set the field's names, numbers, colors, start order) and q52 (gear for target peak rpm; −1 clutch driver tooth = acceleration, +1 = top end; field spread 1–3 teeth from optimum). Terminology from Franklin: **rear sprocket**, not "axle gear".
+
+**Main menu**
+- YOUR FIELD screen: name, number (duplicate warning), color palette, skill (Auto/Fast/Mid/New), ▲ ▼ reorder, add/remove (max 40), start order As listed / By qualifying, shuffle, Cancel/Done. Same FieldRoster as OKT > Field Roster (JSON in persistentDataPath in a build).
+- Gearing row: clutch driver / rear sprocket steppers, "Back to base", remembered per track.
+
+**Gearing**
+- Base gear precedence: menu pick → track JSON `"gearing": {"clutchDriver","rearSprocket"}` → GearAdvisor suggestion.
+- GearAdvisor: paper lap along the groove (corner cap from radius + banking, paper grip 1.00 g; engine pull from KartSetup; lift 0.30 g). Picks the rear sprocket whose peak rpm matches 12/55 topping out at 48 mph at Atoka. [TEST VALUE]
+- Field spread on the rear sprocket: −3…+3, odds 5/12/20/26/20/12/5 %.
+- Atoka's file carries 12/55. Track Designer v5 has a Gearing panel and writes `gearing` into saved tracks (designer runs ~2 teeth higher than the sim's own suggestion; the file's number wins).
+
+**Soaks (8 races, seed 9101)**
+- Atoka 12/55: 0 incidents, 11.24 s (was 11.25 s).
+- Default oval, suggested 12/56: 0 incidents, 11.40 s (was 11.31 s).
+- D-oval 86 ft corners, suggested 12/52: 4.6 incidents a race (was 5.4; track already rough).
+- Wall breaches 0 everywhere. M2RosterTest passes.
+
+**Not yet seen on screen:** the Field screen and gearing row.
